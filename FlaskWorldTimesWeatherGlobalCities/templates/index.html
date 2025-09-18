@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Weather Hub</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> </head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Global Weather Hub</h1>
+            <p>Real-time Weather, Time, and Air Quality</p>
+        </header>
+
+        <div class="controls">
+            <select id="city-select">
+                <option value="" disabled selected>Select a Major City</option>
+                {% for city in cities %}
+                    <option value="{{ city }}">{{ city }}</option>
+                {% endfor %}
+            </select>
+            <button id="fetch-weather-btn">Get Weather</button>
+        </div>
+
+        <div id="loading-spinner" class="hidden">
+            <div class="spinner"></div>
+        </div>
+        
+        <div id="error-message" class="hidden"></div>
+
+        <div id="weather-display" class="hidden">
+            <div class="main-info">
+                <div class="location-time">
+                    <h2 id="city-name"></h2>
+                    <p id="local-time"></p>
+                </div>
+                <div class="temp-section">
+                    <img id="weather-icon" src="" alt="Weather Icon">
+                    <p class="temperature"><span id="temperature"></span>°C</p>
+                </div>
+                 <p id="weather-description"></p>
+            </div>
+            <div class="details-grid">
+                <div class="detail-box">
+                    <h3>Humidity</h3>
+                    <p><span id="humidity"></span>%</p>
+                </div>
+                <div class="detail-box">
+                    <h3>Wind Speed</h3>
+                    <p><span id="wind-speed"></span> km/h</p>
+                </div>
+                <div class="detail-box">
+                    <h3>Air Quality</h3>
+                    <p><span id="air-quality"></span> (<span id="aqi-value"></span>)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
